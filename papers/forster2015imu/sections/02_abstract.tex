@@ -1,0 +1,31 @@
+% =================================================================
+% File Name: 02_abstract.tex
+% Author: Beomjun Chung
+% Updated Date: 2026-06-05
+% 
+% Description:
+%   This section provides a concise summary of the research, including
+%   the problem statement, the proposed approach, key results, and the
+%   significance of the findings.
+% =================================================================
+
+\begin{frame}[t, plain]
+  \slideheader{}{Abstract}
+  \vspace{3mm}
+
+  This report presents the design and implementation of an Attitude and Heading Reference
+  System using the MPU-9250 Inertial Measurement Unit. The study covers the full pipeline
+  from sensor characterization to state estimation, including stochastic noise modeling via
+  Allan Variance and Power Spectral Density analysis, static calibration of the accelerometer,
+  and Hard/Soft Iron correction for the magnetometer.
+  \vspace{5pt}
+  Three attitude estimation algorithms are designed and compared: a Complementary Filter,
+  the Mahony and Madgwick filters, and an Extended Kalman Filter. The EKF is formulated
+  with a quaternion-based state representation to avoid gimbal lock and provide globally
+  stable attitude estimates.
+
+  \vspace{10pt}
+  \pill{Keywords}
+  Inertial Measurement Unit, Extended Kalman Filter, Attitude and Heading Reference System,
+  Sensor Calibration, Allan Variance, Sensor Fusion
+\end{frame}

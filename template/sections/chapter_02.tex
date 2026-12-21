@@ -1,0 +1,150 @@
+% =================================================================
+% File Name: chapter_02.tex
+% Author: Beomjun Chung
+% Updated Date: 2026-06-05
+% 
+% Description:
+%   This chapter reviews the existing literature related to the res
+%   earch topic, highlighting key findings, methodologies, and gaps
+%   that the current work addresses.
+% =================================================================
+
+\section{Related Work}
+
+% ── 슬라이드 1: Background + Motivation ──────────────────
+\begin{frame}[t]
+  \slideheader{02}{Related Work}
+
+  \pill{Background}
+
+  \begin{itemize}
+    \item Digital images stored as $H \times W \times C$ arrays
+    \item Truncated SVD requires per-channel processing
+          $\;\to\;$ discards inter-channel correlations
+    \item Tensor decomposition preserves multi-way structure natively
+  \end{itemize}
+
+  \vspace{5pt}
+  \pill{Motivation}
+
+  \begin{itemize}
+    \item Frobenius norm ($\|\cdot\|_F^2$): tractable but outlier-sensitive
+    \item $\ell_1$ norm \& Huber loss: robust at higher algorithmic cost
+    \item Systematic comparison needed across norms and optimizers
+  \end{itemize}
+
+\end{frame}
+
+% ── 슬라이드 2: Research Questions (2열 압축) ─────────────
+\begin{frame}[t]
+  \slideheader{02}{Related Work}
+
+  \pill{Research Questions}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{(1) Decomposition Structure}\\[2pt]
+      \small Tucker vs.\ CP: approximation quality,\\
+      compression ratio, computational cost
+
+      \vspace{7pt}
+      \textbf{(2) Norm Dependence}\\[2pt]
+      \small $\|\cdot\|_F^2$ vs.\ $\|\cdot\|_1$ vs.\ Huber:\\
+      factor matrices and visual quality under noise
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{(3) Optimization Behavior}\\[2pt]
+      \small ALS/HOOI vs.\ Adam/L-BFGS:\\
+      convergence speed, stability, init sensitivity
+
+      \vspace{7pt}
+      \textbf{(4) Rank--Quality Tradeoff}\\[2pt]
+      \small Does the HOSVD error bound predict\\
+      empirical reconstruction error vs.\ Tucker rank?
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+% ── 슬라이드 3: Contributions ────────────────────────────
+\begin{frame}[t]
+  \slideheader{02}{Related Work}
+
+  \pill{Contributions}
+
+  \begin{itemize}
+    \item Tucker decomposition (HOSVD init + HOOI) from scratch,
+          verified against TensorLy \cite{kossaifi2019tensorly}
+    \item IRLS for $\ell_1$-Tucker derived and compared with
+          Frobenius baseline and Huber-loss gradient descent
+    \item Controlled experiments: rank truncation, norm sensitivity,
+          convergence, initialization
+    \item Lightweight compression pipeline reporting PSNR and
+          compression ratio as functions of Tucker rank
+  \end{itemize}
+
+\end{frame}
+
+% ── 슬라이드 4: 그림 삽입 예시 ───────────────────────────
+% figures/ 폴더에 이미지를 넣으면 \includegraphics로 참조
+%
+% \begin{frame}[t]
+%   \slideheader{02}{Related Work}
+%
+%   \pill{Overview Figure}
+%
+%   \begin{figure}
+%     \centering
+%     \includegraphics[width=0.75\textwidth]{figures/overview.png}
+%     \caption{System overview}
+%     \label{fig:overview}
+%   \end{figure}
+%
+% \end{frame}
+
+% ── 슬라이드 5: 표 삽입 예시 ─────────────────────────────
+% \begin{frame}[t]
+%   \slideheader{02}{Related Work}
+%
+%   \pill{Comparison Table}
+%
+%   \begin{table}
+%     \centering
+%     \small
+%     \begin{tabular}{lcc}
+%       \toprule
+%       Method & PSNR (dB) & Time (s) \\
+%       \midrule
+%       HOOI ($\ell_2$)  & 34.2 & 1.2 \\
+%       IRLS ($\ell_1$)  & 33.8 & 4.7 \\
+%       Adam (Huber)     & 33.5 & 8.1 \\
+%       \bottomrule
+%     \end{tabular}
+%     \caption{Method comparison at rank $(20,20,3)$}
+%     \label{tab:comparison}
+%   \end{table}
+%
+% \end{frame}
+
+% ── 슬라이드 6: 2열 그림+텍스트 예시 ─────────────────────
+% \begin{frame}[t]
+%   \slideheader{02}{Related Work}
+%
+%   \begin{columns}[T]
+%     \begin{column}{0.48\textwidth}
+%       \pill{Key Idea}
+%       \begin{itemize}
+%         \item Point one
+%         \item Point two
+%       \end{itemize}
+%     \end{column}
+%     \begin{column}{0.48\textwidth}
+%       \begin{figure}
+%         \centering
+%         \includegraphics[width=\linewidth]{figures/diagram.png}
+%         \caption{Diagram}
+%       \end{figure}
+%     \end{column}
+%   \end{columns}
+%
+% \end{frame}

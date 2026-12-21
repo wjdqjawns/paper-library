@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./paper.schema.json",
+
+  "title": "Papers",
+  "description": "Schema for research paper metadata and personal reading records.",
+
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [ "id", "title", "pub_type", "metadata", "reading", "classification" ],
+
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Unique paper identifier and BibTeX citation key."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Paper title with spaces replaced by underbar(_)."
+      },
+      "pub_type": {
+        "type": "string",
+        "enum": [ "journal", "conference", "korean", "preprint", "workshop", "presentation", "technical_report", "thesis" ]
+      },
+      "metadata": {
+        "type": "object",
+        "required": [ "authors", "publisher", "venue", "date", "keywords", "abstract", "doi", "url", "website", "bibtex" ],
+        "properties": {
+          "authors": { "type": "array", "items": { "type": "string" } },
+          "publisher": { "type": "string" },
+          "venue": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "keywords": { "type": "array", "items": { "type": "string" } },
+          "abstract": { "type": "string" },
+          "doi": { "type": "string" },
+          "url": { "type": "string" },
+          "website": { "type": "string" },
+          "bibtex": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "reading": {
+        "type": "object",
+        "required": [ "created", "updated", "status", "priority", "importance", "summary" ],
+        "properties": {
+          "created": { "type": "string", "format": "date" },
+          "updated": { "type": "string", "format": "date" },
+          "status": {
+            "type": "string",
+            "enum": [ "unread", "reading", "completed" ]
+          },
+          "priority": {
+            "type": [ "integer", "null" ],
+            "minimum": 0, "maximum": 10
+          },
+          "importance": {
+            "type": [ "integer", "null" ],
+            "minimum": 0, "maximum": 10
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "classification": {
+        "type": "object",
+        "required": [ "research_fields", "methods", "applications" ],
+        "properties": {
+          "research_fields": { "type": "array", "items": { "type": "string" } },
+          "methods": { "type": "array", "items": { "type": "string" } },
+          "applications": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  }
+}

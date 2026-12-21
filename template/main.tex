@@ -1,0 +1,101 @@
+% =================================================================
+% File Name: main.tex
+% Author: Beomjun Chung
+% Updated Date: 2026-06-05
+% Document Type: Presentation Template
+% 
+% Description:
+%   LaTeX template for presentation. This template is designed to be
+%   simple and easy to use, while also providing a professional and
+%   polished look. It includes a title page, table of contents, and
+%   sections for the main content of the presentation.
+% =================================================================
+
+\documentclass[aspectratio=169]{beamer}
+
+\makeatletter
+\def\input@path{{asset/}{bibliography/}{figures/}{packages/}{sections/}}
+\makeatother
+
+\usepackage{packages/presentation_general}
+\usepackage{packages/presentation_formatting}
+
+% --- presentation configuration ----------------------------------
+%  [단독 저자 예시]
+%  \pressetup
+%    {Title}
+%    {Author}
+%    {Institution}
+%    {Event Name \quad Year}
+%    {Date}
+%
+%  [다수 저자 + 소속 표기 예시]
+%  - 위첨자 숫자로 소속 구분
+%  - $\dagger$ 로 교신저자 표시, $*$ 로 동등 기여 표시
+% -----------------------------------------------------------------
+
+\pressetup
+  {Presentation Title Here}
+  {%
+    Beomjun Chung\textsuperscript{1,\,$*$},\;
+    Collaborator A\textsuperscript{1,\,$*$},\;
+    Collaborator B\textsuperscript{3,\,$*$},\;
+    Corresponding Author\textsuperscript{2,\,$\dagger$}%
+  }
+  {%
+    \textsuperscript{1}DGIST\,/\,기초학과\
+    \textsuperscript{2}Seoul National University\,/\,기계공학부\
+    \textsuperscript{3}Institution C\,/\,Department D\\[2pt]
+    \textsuperscript{$\dagger$}Corresponding author:\;
+    \texttt{dgist22\_jbj@dgist.ac.kr}%
+  }
+  {IROS \ 2026}
+  {\today}
+
+\setcounter{tocdepth}{1}
+
+\begin{document}
+    \titleslide
+
+    \input{01_revision.tex}
+    \input{02_abstract.tex}
+
+    % contents
+    \contentsslide
+    \preslistoffigures
+    \preslistoftables
+    
+    % \begin{frame}[plain]
+    %   \slideheader{}{List of Figures}
+    %   \vspace{12mm}
+    %   \listoffigures
+    % \end{frame}
+    
+    % \begin{frame}[plain]
+    %   \slideheader{}{List of Tables}
+    %   \vspace{12mm}
+    %   \listoftables
+    % \end{frame}
+    
+    % ── 본문 ─────────────────────────────────────────────────
+    \input{chapter_01.tex} % introduction
+    \input{chapter_02.tex} % related work
+    \input{chapter_03.tex} % method
+    \input{chapter_04.tex} % implementation details
+    \input{chapter_05.tex} % experiments and results
+    \input{chapter_06.tex} % conclusion
+    
+    % ── 참고문헌 ──────────────────────────────────────────────
+    \begin{frame}[t, plain]
+    \slideheader{}{References}
+    \bibliographystyle{IEEEtran}
+    \bibliography{bibliography/reference}
+    \end{frame}
+    
+    % ── Appendix (불필요하면 아래 블록 전체 주석 처리) ─────────────
+    \appendixslide
+    \input{appendix.tex}
+
+    % ── 마지막 슬라이드 ────────────────────────────────────────
+    \closingslide
+\end{document}

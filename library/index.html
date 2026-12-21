@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/fig/paper_library_favicon.png" />
+    <title>Paper Library</title>
+    <!-- 첫 렌더 전에 저장된 테마를 적용해 깜빡임(FOUC)을 방지한다. 키는 hook/useTheme.ts 와 동일해야 한다. -->
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('paper-library-theme')
+          var dark =
+            mode === 'dark' ||
+            (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

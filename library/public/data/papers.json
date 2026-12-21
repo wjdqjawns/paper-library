@@ -1,0 +1,129 @@
+[
+  {
+    "id": "forster2015imu",
+    "title": "IMU_Preintegration_on_Manifold_for_Efficient_Visual-Inertial_Maximum-a-Posteriori_Estimation",
+    "pub_type": "conference",
+    "metadata": {
+      "authors": [
+        "Christian Forster",
+        "Luca Carlone",
+        "Frank Dellaert",
+        "Davide Scaramuzza"
+      ],
+      "publisher": "Robotics Science and Systems Foundation",
+      "venue": "RSS",
+      "date": "2015-07-13",
+      "keywords": [],
+      "abstract": "Recent results in monocular visual-inertial navigation (VIN) have shown that optimization-based approaches outperform filtering methods in terms of accuracy due to their capability to relinearize past states. However, the improvement comes at the cost of increased computational complexity. In this paper, we address this issue by preintegrating inertial measurements between selected keyframes. The preintegration allows us to accurately summarize hundreds of inertial measurements into a single relative motion constraint. Our first contribution is a preintegration theory that properly addresses the manifold structure of the rotation group and carefully deals with uncertainty propagation. The measurements are integrated in a local frame, which eliminates the need to repeat the integration when the linearization point changes while leaving the opportunity for belated bias corrections. The second contribution is to show that the preintegrated IMU model can be seamlessly integrated in a visual-inertial pipeline under the unifying framework of factor graphs. This enables the use of a structureless model for visual measurements, further accelerating the computation. The third contribution is an extensive evaluation of our monocular VIN pipeline: experimental results confirm that our system is very fast and demonstrates superior accuracy with respect to competitive state-of-the-art filtering and optimization algorithms, including off-the-shelf systems such as Google Tango.",
+      "doi": "10.15607/RSS.2015.XI.006",
+      "url": "https://www.roboticsproceedings.org/rss11/p06.html",
+      "website": "",
+      "bibtex": "@inproceedings{forster2015imu, title={IMU Preintegration on Manifold for Efficient Visual-Inertial Maximum-a-Posteriori Estimation}, author={Forster, Christian and Carlone, Luca and Dellaert, Frank and Scaramuzza, Davide}, booktitle={Proceedings of Robotics: Science and Systems}, year={2015}, address={Rome, Italy}, month={July}, doi={10.15607/RSS.2015.XI.006} }"
+    },
+    "reading": {
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "status": "reading",
+      "priority": 5,
+      "importance": 5,
+      "summary": "Visual-Inertial Navigation(VIN)의 계산 효율성과 추정 정확도를 개선하기 위해 keyframe 사이의 다수 IMU 측정값을 하나의 상대 운동 제약으로 요약하는 IMU Preintegration 기법을 제안한다. 회전의 SO(3) manifold 구조를 고려하여 preintegration을 수행하고, 불확실성 전파와 IMU bias의 사후 보정을 수학적으로 정립한다. 또한 Preintegrated IMU Factor와 Structureless Visual Factor를 Factor Graph에 통합하고 iSAM2 기반 Incremental Smoothing을 적용하여 과거 상태를 재선형화하면서도 효율적인 MAP 추정을 수행한다. 단안 Visual-Inertial Navigation 실험을 통해 기존 Filtering 및 Optimization 기법보다 우수한 정확도와 계산 효율성을 보인다."
+    },
+    "classification": {
+      "research_fields": [
+        "robotics/visual-inertial-navigation",
+        "robotics/visual-inertial-odometry",
+        "robotics/slam",
+        "estimation/state-estimation",
+        "estimation/sensor-fusion"
+      ],
+      "methods": [
+        "estimation/imu-preintegration",
+        "estimation/visual-inertial-estimation",
+        "estimation/maximum-a-posteriori-estimation",
+        "estimation/factor-graph-optimization",
+        "estimation/incremental-smoothing",
+        "estimation/uncertainty-propagation",
+        "estimation/imu-bias-correction",
+        "estimation/structureless-vision-factors",
+        "mathematics/lie-groups-and-manifolds",
+        "mathematics/so3-rotation-representation",
+        "optimization/nonlinear-least-squares",
+        "optimization/gauss-newton"
+      ],
+      "applications": [
+        "visual-inertial-odometry",
+        "visual-inertial-slam",
+        "mobile-robot-localization",
+        "gps-denied-navigation",
+        "3d-reconstruction",
+        "augmented-reality"
+      ]
+    }
+  },
+  {
+    "id": "xiao2025anycar",
+    "title": "Anycar_to_anywhere:_Learning_universal_dynamics_model_for_agile_and_adaptive_mobility",
+    "pub_type": "conference",
+    "metadata": {
+      "authors": [
+        "Wenli Xiao",
+        "Haoru Xue",
+        "Tony Tao",
+        "Dvij Kalaria",
+        "John M. Dolan",
+        "Guanya Shi"
+      ],
+      "publisher": "IEEE",
+      "venue": "ICRA",
+      "date": "2025-09-02",
+      "keywords": [
+        "Training",
+        "Adaptation models",
+        "Robot control",
+        "Training data",
+        "Transformers",
+        "Robot learning",
+        "Mobile robots",
+        "Vehicle dynamics",
+        "State estimation",
+        "Tuning"
+      ],
+      "abstract": "Recent works in the robot learning community have successfully introduced generalist models capable of controlling various robot embodiments across a wide range of tasks, such as navigation and locomotion. However, achieving agile control, which pushes the limits of robotic performance, still relies on specialist models that require extensive parameter tuning. To leverage generalist-model adaptability and flexibility while achieving specialist-level agility, we propose AnyCar, a transformer-based generalist dynamics model designed for agile control of various wheeled robots. To collect training data, we unify multiple simulators and leverage different physics backends to simulate vehicles with diverse sizes, scales, and physical properties across various terrains. With robust training and real-world fine-tuning, our model enables precise adaptation to different vehicles, even in the wild and under large state estimation errors. In real-world experiments, AnyCar shows both few-shot and zero-shot generalization across a wide range of vehicles and environments, where our model, combined with a sampling-based MPC, outperforms specialist models by up to 54%. These results represent a key step toward building a foundation model for agile wheeled robot control. AnyCar is fully open-source to support further research.",
+      "doi": "10.1109/ICRA55743.2025.11128396",
+      "url": "https://ieeexplore.ieee.org/document/11128396",
+      "website": "https://lecar-lab.github.io/anycar/",
+      "bibtex": "@inproceedings{xiao2025anycar, title={Anycar to anywhere: Learning universal dynamics model for agile and adaptive mobility}, author={Xiao, Wenli and Xue, Haoru and Tao, Tony and Kalaria, Dvij and Dolan, John M and Shi, Guanya}, booktitle={2025 IEEE International Conference on Robotics and Automation (ICRA)}, pages={8819--8825}, year={2025}, organization={IEEE} }"
+    },
+    "reading": {
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "status": "reading",
+      "priority": 5,
+      "importance": 5,
+      "summary": "다양한 휠 기반 로봇의 민첩한 주행 제어를 위해 Transformer 기반 범용 동역학 모델 AnyCar를 제안한다. 다양한 시뮬레이터와 물리 엔진을 활용해 학습 데이터를 구축하고, 실제 환경에서의 fine-tuning을 통해 서로 다른 차량과 지형에 적응한다. Sampling-based MPC와 결합하여 적은 데이터 또는 추가 학습 없이도 다양한 차량에서 높은 제어 성능과 일반화 능력을 보인다."
+    },
+    "classification": {
+      "research_fields": [
+        "robotics/mobile-robotics",
+        "control/model-based-control",
+        "control/adaptive-control",
+        "system-identification/dynamics-modeling"
+      ],
+      "methods": [
+        "machine-learning/transformer",
+        "machine-learning/dynamics-model-learning",
+        "control/model-predictive-control",
+        "control/sampling-based-mpcpapers/xiao2025anycar",
+        "system-identification/sim-to-real",
+        "machine-learning/few-shot-learning",
+        "machine-learning/zero-shot-generalization"
+      ],
+      "applications": [
+        "wheeled-robots",
+        "autonomous-driving",
+        "agile-mobility",
+        "off-road-navigation"
+      ]
+    }
+  }
+]

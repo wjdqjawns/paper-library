@@ -1,0 +1,63 @@
+% =================================================================
+% File Name: appendix.tex
+% Author: Beomjun Chung
+% Updated Date: 2026-06-05
+% 
+% Description:
+%   This section provides additional technical details and background
+%   information. It may include mathematical derivations, algorithmic
+%   explanations, or supplementary results that support the main cont
+%   ent of the presentation. The appendix is intended to provide a de
+%   ep understanding of the methods and results presented in the main
+%   sections, and to offer additional insights for interested readers.
+% =================================================================
+
+\appendix
+
+% ── 슬라이드 1: Background + Motivation ──────────────────
+\begin{frame}[t]
+  \slideheader{01}{Appendix A: Quaternion Algebra}
+
+  \pill{Background}
+
+  \begin{itemize}
+    \item Digital images stored as $H \times W \times C$ arrays
+    \item Truncated SVD requires per-channel processing
+          $\;\to\;$ discards inter-channel correlations
+    \item Tensor decomposition preserves multi-way structure natively
+  \end{itemize}
+
+  \vspace{5pt}
+  \pill{Motivation}
+
+  \begin{itemize}
+    \item Frobenius norm ($\|\cdot\|_F^2$): tractable but outlier-sensitive
+    \item $\ell_1$ norm \& Huber loss: robust at higher algorithmic cost
+    \item Systematic comparison needed across norms and optimizers
+  \end{itemize}
+
+\end{frame}
+
+% ── 슬라이드 2: Background + Motivation ──────────────────
+\begin{frame}[t]
+  \slideheader{01}{Appendix A: Quaternion Algebra}
+
+  \pill{Background}
+
+  \begin{itemize}
+    \item Digital images stored as $H \times W \times C$ arrays
+    \item Truncated SVD requires per-channel processing
+          $\;\to\;$ discards inter-channel correlations
+    \item Tensor decomposition preserves multi-way structure natively
+  \end{itemize}
+
+  \vspace{5pt}
+  \pill{Motivation}
+
+  \begin{itemize}
+    \item Frobenius norm ($\|\cdot\|_F^2$): tractable but outlier-sensitive
+    \item $\ell_1$ norm \& Huber loss: robust at higher algorithmic cost
+    \item Systematic comparison needed across norms and optimizers
+  \end{itemize}
+
+\end{frame}
